@@ -1,16 +1,26 @@
+import axios from "axios";
 import React, { useState } from "react";
 
 const TeachersPage = () => {
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_BASE_URL;
   const [formData, setFormData] = useState({
     id: "",
     name: "",
     email: "",
+    age: "",
     city: "",
   });
 
-  const handleFormSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleFormSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     console.log(formData);
+    try {
+        await axios.post(`${BACKEND_URL}/teachers/`, formData);
+        alert("Teacher added successfully!");
+    } catch (error) {
+        console.error("Error adding teacher:", error);
+        alert("Failed to add teacher. Please try again.");
+    }
   };
 
   return (
@@ -47,6 +57,21 @@ const TeachersPage = () => {
             value={formData.name}
             onChange={(e) => {
               setFormData({ ...formData, name: e.target.value });
+            }}
+          />
+        </div>
+        <div className="flex flex-col">
+         < label htmlFor="age" className="text-sm font-semibold">
+            Age:
+          </label>
+          <input
+            className="shadow-md p-2 rounded"
+            placeholder="ex:- 25"
+            type="number"
+            id="age"
+            value={formData.age}
+            onChange={(e) => {
+              setFormData({ ...formData, age: e.target.value });
             }}
           />
         </div>
